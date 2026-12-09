@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
+const path = require('path');
 
 const logger = require('./middleware/logger');
 const errorHandler = require('./middleware/errorHandler');
@@ -11,11 +12,9 @@ const app = express();
 // Middleware
 app.use(express.json());
 app.use(logger);
+app.use(express.static(path.join(__dirname, 'public')));
 
 // Routes
-app.get('/', (req, res) => {
-  res.status(200).json({ message: 'Online Bookstore Management API is running' });
-});
 app.use('/api/books', bookRoutes);
 
 // 404 handler for unknown routes
