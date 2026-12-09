@@ -15,6 +15,16 @@ const bookSchema = new mongoose.Schema({
     type: String,
     trim: true
   },
+  description: {
+    type: String,
+    trim: true,
+    maxlength: 1000
+  },
+  coverTheme: {
+    type: String,
+    trim: true,
+    maxlength: 40
+  },
   price: {
     type: Number,
     required: [true, 'Price is required'],

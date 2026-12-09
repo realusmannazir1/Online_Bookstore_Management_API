@@ -41,12 +41,12 @@ router.get('/:id', async (req, res, next) => {
 // POST /api/books — Add a new book
 router.post('/', async (req, res, next) => {
   try {
-    const { title, author, genre, price, publishedDate, inStock } = req.body;
+    const { title, author, genre, description, coverTheme, price, publishedDate, inStock } = req.body;
 
     if (!title || !author || price == null)
       return res.status(400).json({ error: 'title, author, and price are required' });
 
-    const book = await Book.create({ title, author, genre, price, publishedDate, inStock });
+    const book = await Book.create({ title, author, genre, description, coverTheme, price, publishedDate, inStock });
     res.status(201).json(book);
   } catch (err) {
     next(err);

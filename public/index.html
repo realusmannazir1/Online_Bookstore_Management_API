@@ -8,8 +8,11 @@
   <title>Paper & Pine — A little place for big ideas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/features.css">
+  <link rel="stylesheet" href="/polish.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('paper-pine-theme')||'light'}catch{document.documentElement.dataset.theme='light'}</script>
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -24,7 +27,11 @@
       <a class="nav-link active" href="#collection">The collection</a>
       <a class="nav-link" href="#about">Our little corner</a>
     </nav>
-    <button class="button button-dark header-add" id="add-book-button" type="button"><span class="plus">+</span> Add a book</button>
+    <div class="header-actions">
+      <button class="utility-button" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+      <button class="utility-button cart-button" id="cart-button" type="button" aria-label="Open shopping bag">Bag <span class="cart-count" id="cart-count">0</span></button>
+      <button class="button button-dark header-add" id="add-book-button" type="button"><span class="plus">+</span> Add a book</button>
+    </div>
     <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </header>
 
@@ -63,15 +70,18 @@
       <div class="collection-toolbar">
         <div class="category-list" id="category-list" aria-label="Filter books by genre">
           <button class="category-chip selected" data-genre="all" type="button">All books</button>
+          <button class="category-chip" data-genre="fantasy" type="button">Fantasy</button>
+          <button class="category-chip" data-genre="psychology" type="button">Psychology</button>
           <button class="category-chip" data-genre="fiction" type="button">Fiction</button>
           <button class="category-chip" data-genre="non-fiction" type="button">Non-fiction</button>
           <button class="category-chip" data-genre="poetry" type="button">Poetry</button>
           <button class="category-chip" data-genre="children" type="button">Children</button>
+          <button class="category-chip saved-chip" data-genre="saved" type="button">♡ Saved <span id="saved-count">0</span></button>
         </div>
         <div class="toolbar-controls">
           <label class="search-box"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8"/><path d="m13.2 13.2 4 4"/></svg><input id="search-input" type="search" placeholder="Search books or authors" aria-label="Search books or authors"><kbd>/</kbd></label>
           <label class="sort-label" for="sort-select">Sort by</label>
-          <select id="sort-select" aria-label="Sort books"><option value="newest">Newest</option><option value="title">Title A–Z</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select>
+          <select id="sort-select" aria-label="Sort books"><option value="curated">Fantasy first</option><option value="newest">Newest</option><option value="title">Title A–Z</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select>
         </div>
       </div>
       <div class="book-grid" id="book-grid" aria-live="polite"></div>
@@ -81,7 +91,7 @@
 
     <section class="about-band" id="about"><div class="about-flower">✳</div><div><div class="eyebrow">A SMALL INVITATION</div><h2>Make a little room<br>for <em>more wonder.</em></h2></div><p>From well-loved classics to stories you haven't met yet, there's always another world waiting between the covers.</p><a class="round-link" href="#collection" aria-label="Explore the collection">↗</a></section>
   </main>
-  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M8 10.5c5.4-.8 9.4.5 12 3.8v17c-2.7-3.3-6.7-4.6-12-3.8v-17Z"/><path d="M32 10.5c-5.4-.8-9.4.5-12 3.8v17c2.7-3.3 6.7-4.6 12-3.8v-17Z"/><path d="M20 14v17"/></svg></span><span class="brand-name">paper <i>&</i> pine<span class="brand-period">.</span></span></a><span>A little place for big ideas.</span><span>Made for the love of a good story <b>♥</b></span></footer>
+  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M8 10.5c5.4-.8 9.4.5 12 3.8v17c-2.7-3.3-6.7-4.6-12-3.8v-17Z"/><path d="M32 10.5c-5.4-.8-9.4.5-12 3.8v17c2.7-3.3 6.7-4.6 12-3.8v-17Z"/><path d="M20 14v17"/></svg></span><span class="brand-name">paper <i>&</i> pine<span class="brand-period">.</span></span></a><span>A little place for big ideas.</span><span class="student-credit">Muhammad Usman Nazir <b>· 24PWDSC0178</b></span><span>Made for the love of a good story <b>♥</b></span></footer>
 
   <dialog class="book-dialog" id="book-dialog" aria-labelledby="dialog-title">
     <form id="book-form" novalidate>
@@ -89,11 +99,23 @@
       <input type="hidden" id="book-id">
       <label class="form-field full-field">Book title <span>*</span><input id="book-title" name="title" required maxlength="120" placeholder="e.g. The Great Gatsby"></label>
       <label class="form-field full-field">Author <span>*</span><input id="book-author" name="author" required maxlength="100" placeholder="e.g. F. Scott Fitzgerald"></label>
+      <label class="form-field full-field">Short description<textarea id="book-description" name="description" maxlength="1000" rows="3" placeholder="A few lines about this book"></textarea></label>
       <div class="form-row"><label class="form-field">Genre<input id="book-genre" name="genre" maxlength="60" placeholder="e.g. Fiction"></label><label class="form-field">Price <span>*</span><div class="price-input"><span>$</span><input id="book-price" name="price" required type="number" min="0" step="0.01" placeholder="12.99"></div></label></div>
       <div class="form-row"><label class="form-field">Published date<input id="book-date" name="publishedDate" type="date"></label><label class="form-field stock-field"><input id="book-stock" name="inStock" type="checkbox" checked><span class="checkbox-look"></span>In stock</label></div>
       <p class="form-error" id="form-error" role="alert" hidden></p>
       <div class="dialog-actions"><button class="button button-light" id="cancel-dialog" type="button">Cancel</button><button class="button button-dark" id="save-book" type="submit">Save book <span aria-hidden="true">↗</span></button></div>
     </form>
+  </dialog>
+  <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+    <div class="cart-panel">
+      <div class="dialog-top"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR LITTLE STACK</div><h2 id="cart-title">Your <em>book bag.</em></h2></div><button class="dialog-close" id="cart-close" type="button" aria-label="Close shopping bag">×</button></div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-empty" id="cart-empty"><span>✳</span><h3>Your bag is taking a quiet moment.</h3><p>Add a book from the shelf and it will be waiting here.</p><button class="button button-light" id="cart-browse" type="button">Back to the books</button></div>
+      <div class="cart-summary" id="cart-summary" hidden><div><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div><p>Shipping and taxes are calculated at checkout.</p><button class="button button-dark" id="cart-checkout" type="button">Continue to checkout <span>↗</span></button><small>Checkout is a preview; no payment is collected.</small></div>
+    </div>
+  </dialog>
+  <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
+    <div class="detail-layout"><button class="dialog-close detail-close" id="detail-close" type="button" aria-label="Close book details">×</button><div class="detail-cover" id="detail-cover"></div><div class="detail-copy"><div class="eyebrow"><span class="eyebrow-line"></span> A CLOSER LOOK</div><div class="book-genre" id="detail-genre"></div><h2 id="detail-title"></h2><p class="detail-byline" id="detail-author"></p><p class="detail-price" id="detail-price"></p><p class="detail-description" id="detail-description">A thoughtful addition to the shelf. Find a quiet moment, settle in, and see where the pages take you.</p><p class="detail-stock" id="detail-stock"></p><div class="detail-actions"><button class="button button-dark" id="detail-add" type="button">Add to bag <span>↗</span></button><button class="button button-light" id="detail-save" type="button">♡ Save for later</button></div></div></div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
