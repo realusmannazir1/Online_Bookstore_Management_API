@@ -22,7 +22,13 @@ A small, responsive bookstore website backed by a RESTful API built with Node.js
    npm start       # production
    ```
 
-4. **Open the website**
+4. **Add the starter books** (run once from a network allowed by MongoDB Atlas)
+   ```bash
+   npm run seed
+   ```
+   This inserts eight sample books and skips any matching title/author pairs already in the database.
+
+5. **Open the website**
    Visit [http://localhost:3000](http://localhost:3000) after the server connects to MongoDB. The storefront reads and updates its collection through the API.
 
 The website and API are served by the same Express app. The API endpoints remain available at `/api/books`.
