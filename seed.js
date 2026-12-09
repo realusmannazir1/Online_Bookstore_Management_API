@@ -79,7 +79,6 @@ async function seed() {
         $setOnInsert: {
           title: book.title,
           author: book.author,
-          genre: book.genre,
           price: book.price,
           publishedDate: book.publishedDate,
           inStock: book.inStock
