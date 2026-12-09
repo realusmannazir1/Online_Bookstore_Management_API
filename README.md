@@ -33,6 +33,20 @@ A small, responsive bookstore website backed by a RESTful API built with Node.js
 
 The website and API are served by the same Express app. The API endpoints remain available at `/api/books`.
 
+## Free deployment on Vercel
+
+Vercel supports Express directly, so this project does not need a separate frontend build or output folder.
+
+1. Push the latest project files to your GitHub repository. Do not upload `.env`; it is ignored by Git.
+2. Sign in to [Vercel](https://vercel.com/) with GitHub and choose **Add New → Project**. Import this repository and keep the project root at the repository root.
+3. In the project setup or **Settings → Environment Variables**, add `MONGO_URI` with your MongoDB Atlas connection string. Do not set `PORT` on Vercel.
+4. Deploy with Vercel’s automatic Express settings. Leave the build command and output directory at their defaults.
+5. Open the production URL. The storefront is at `/`, and the API is at `/api/books`.
+
+Vercel’s Hobby plan is free for personal projects and small applications. Vercel functions use dynamic IP addresses, so Atlas must allow the deployment’s connection. The Vercel–Atlas integration can configure this; a manual Atlas allow-list commonly needs `0.0.0.0/0`, which allows connection attempts from any IP. If you use that setting for this class demo, create a strong, separate database user limited to read/write access for the bookstore database, and keep its URI only in Vercel’s environment variables. For tighter network access, use a host with a fixed egress IP or a private network instead.
+
+Render is another option for a free demo, but its free web services spin down after 15 minutes without traffic; waking one can take about a minute.
+
 ## Storefront features
 
 - Search and sort the collection, or filter by genre and saved books.
