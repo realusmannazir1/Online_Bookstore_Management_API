@@ -1,6 +1,6 @@
-# Online Bookstore Management API
+# Paper & Pine — Online Bookstore
 
-A RESTful API built with Node.js, Express, and MongoDB for managing an online bookstore.
+A small, responsive bookstore website backed by a RESTful API built with Node.js, Express, and MongoDB. Browse and search books, filter by genre, and add, edit, or remove books from the collection.
 
 ## Setup
 
@@ -21,6 +21,11 @@ A RESTful API built with Node.js, Express, and MongoDB for managing an online bo
    npm run dev     # development (nodemon)
    npm start       # production
    ```
+
+4. **Open the website**
+   Visit [http://localhost:3000](http://localhost:3000) after the server connects to MongoDB. The storefront reads and updates its collection through the API.
+
+The website and API are served by the same Express app. The API endpoints remain available at `/api/books`.
 
 ---
 
